@@ -1,8 +1,8 @@
-# ant-ssh
+# CumaSSH
 
-[![CI](https://github.com/bitrifecta/ant-ssh/actions/workflows/ci.yml/badge.svg)](https://github.com/bitrifecta/ant-ssh/actions/workflows/ci.yml)
+[![CI](https://github.com/bitrifecta/cumassh/actions/workflows/ci.yml/badge.svg)](https://github.com/bitrifecta/cumassh/actions/workflows/ci.yml)
 
-ant-ssh is an SSH client for the terminal. It keeps saved connections in
+CumaSSH is an SSH client for the terminal. It keeps saved connections in
 editable profiles, runs several interactive sessions at once, reconnects
 automatically when a connection drops, and manages local, remote, and dynamic
 port forwarding, all driven from the keyboard.
@@ -11,7 +11,7 @@ It wraps the platform ssh binary inside a pseudo-terminal, so SSH agents,
 host keys, auth prompts, and the per-user OpenSSH config keep behaving the way
 you expect from a normal terminal session.
 
-![ant-ssh overview](assets/screenshot.gif)
+![CumaSSH overview](assets/screenshot.gif)
 
 ## Status
 
@@ -52,10 +52,9 @@ directory under the target folder.
 
 ## Usage
 
-Run the ant-ssh command. On first run it creates its config file in the
+Run the cumassh command. On first run it creates its config file in the
 platform config directory, which on macOS is usually the Application Support
-directory under the ant-ssh name.
-
+directory under the cumassh name.
 ## Configuration
 
 Profiles live in a TOML file. A minimal profile needs a name and a host, and
@@ -69,7 +68,7 @@ a complete example.
 
 ## Keybindings
 
-Press the question mark or F1 key inside ant-ssh to open the in-app help. The
+Press the question mark or F1 key inside CumaSSH to open the in-app help. The
 complete reference is in the keybindings document.
 
 While an SSH session is focused, input is sent to the remote process. A local

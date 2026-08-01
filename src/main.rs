@@ -83,13 +83,13 @@ where
 
 fn print_help() {
     println!(
-        "ant-ssh {}\n\nUsage:\n  ant-ssh\n  ant-ssh --version\n  ant-ssh --help\n\nStarts the ant-ssh SSH client TUI when no option is provided.",
+        "CumaSSH {}\n\nUsage:\n  cumassh\n  cumassh --version\n  cumassh --help\n\nStarts the CumaSSH SSH client TUI when no option is provided.",
         env!("CARGO_PKG_VERSION")
     );
 }
 
 fn print_version() {
-    println!("ant-ssh {}", env!("CARGO_PKG_VERSION"));
+    println!("cumassh {}", env!("CARGO_PKG_VERSION"));
 }
 
 fn install_panic_hook() {

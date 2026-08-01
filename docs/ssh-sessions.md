@@ -2,7 +2,7 @@
 
 ## Backend
 
-ant-ssh launches the platform ssh executable inside a pseudo-terminal. This
+CumaSSH launches the platform ssh executable inside a pseudo-terminal. This
 keeps the familiar OpenSSH behavior intact: SSH agents, known-host checks, key
 and password prompts, and the per-user OpenSSH config are all handled the same
 way as in a normal terminal session.
@@ -24,7 +24,7 @@ forwarding rules active and reconnect automatically until stopped.
 
 ## Reconnect
 
-When a session ends unexpectedly, ant-ssh may schedule an automatic retry
+When a session ends unexpectedly, CumaSSH may schedule an automatic retry
 according to the profile's policy. A successful remote exit or an intentional
 close does not trigger a retry. A pending retry can be cancelled, and a manual
 reconnect starts immediately and reuses the existing tab and screen content.

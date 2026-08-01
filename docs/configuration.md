@@ -1,17 +1,17 @@
 # Configuration
 
-ant-ssh stores profiles in a TOML config file.
+CumaSSH stores profiles in a TOML config file.
 
 ## Location
 
-The config file lives in the platform config directory for the ant-ssh
+The config file lives in the platform config directory for the cumassh
 application. On macOS that is usually the Application Support directory under
-the ant-ssh name. ant-ssh creates the file and its parent directory
+the cumassh name. CumaSSH creates the file and its parent directory
 automatically on first run.
 
 ## First run
 
-When no config file exists, ant-ssh writes an empty, versioned document and
+When no config file exists, CumaSSH writes an empty, versioned document and
 reports the load state as created. When the file already exists, it is loaded
 and validated at startup.
 
@@ -59,7 +59,7 @@ The options are forwarded to the ssh process as-is.
 
 ## Runtime defaults
 
-When a profile does not define its own values, ant-ssh injects conservative
+When a profile does not define its own values, CumaSSH injects conservative
 OpenSSH defaults for slower networks: a connect timeout of sixty seconds,
 keepalive probes every thirty seconds, and a maximum of six missed keepalive
 replies before the connection is treated as dead.

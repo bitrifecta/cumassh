@@ -6,7 +6,7 @@ use crate::{
         forwarding_form::{ForwardFormMode, ForwardFormState},
     },
     config::{
-        model::{AntSshConfig, ForwardRule, Profile},
+        model::{CumaSshConfig, ForwardRule, Profile},
         validation::validate_profile,
     },
     ssh::{ForwardRuntimeStatus, bind_endpoint, direction_label, rule_summary},
@@ -342,7 +342,7 @@ impl App {
     }
 }
 
-fn profile_index_by_id(config: &AntSshConfig, profile_id: Uuid) -> Option<usize> {
+fn profile_index_by_id(config: &CumaSshConfig, profile_id: Uuid) -> Option<usize> {
     config
         .profiles
         .iter()

@@ -5,7 +5,7 @@ use crate::{
     app::{App, FocusArea, actions::Action, sessions::Session},
     config::{
         ConfigStatus, ConfigStore,
-        model::{AntSshConfig, Profile},
+        model::{CumaSshConfig, Profile},
     },
     terminal::Viewport,
 };
@@ -30,9 +30,9 @@ fn enter_reuses_existing_interactive_profile_session() {
 }
 
 fn app_with_profile(profile: Profile) -> App {
-    let path = std::env::temp_dir().join(format!("ant-ssh-session-reuse-{}.toml", Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("cumassh-session-reuse-{}.toml", Uuid::new_v4()));
     let store = ConfigStore::new(path.clone());
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     config.profiles.push(profile);
     let (session_events, _session_receiver) = unbounded_channel();
 

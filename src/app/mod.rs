@@ -34,7 +34,9 @@ use tokio::sync::mpsc::{UnboundedSender, unbounded_channel};
 use uuid::Uuid;
 
 use crate::{
-    config::{ConfigError, ConfigStatus, ConfigStore, SshConfigImportPreview, model::AntSshConfig},
+    config::{
+        ConfigError, ConfigStatus, ConfigStore, SshConfigImportPreview, model::CumaSshConfig,
+    },
     logging::DiagnosticsBuffer,
     ssh::{BackendStatus, OpenSshBackend, SessionEvent},
     terminal::Viewport,
@@ -106,7 +108,7 @@ pub struct App {
     should_quit: bool,
     focus: FocusArea,
     modal: Option<Modal>,
-    config: AntSshConfig,
+    config: CumaSshConfig,
     store: ConfigStore,
     config_status: ConfigStatus,
     visible_profiles: Vec<usize>,
@@ -150,12 +152,12 @@ impl App {
         let store = ConfigStore::default();
         let status = ConfigStatus::not_loaded(store.path().to_path_buf());
 
-        Self::from_loaded_config(store, AntSshConfig::default(), status, session_events)
+        Self::from_loaded_config(store, CumaSshConfig::default(), status, session_events)
     }
 
     fn from_loaded_config(
         store: ConfigStore,
-        config: AntSshConfig,
+        config: CumaSshConfig,
         config_status: ConfigStatus,
         session_events: UnboundedSender<SessionEvent>,
     ) -> Self {

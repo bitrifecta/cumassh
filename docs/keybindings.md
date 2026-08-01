@@ -93,7 +93,7 @@ When a live session is focused, normal text and terminal keys are sent to the re
 | Mouse wheel / trackpad scroll up | Scroll active terminal history up |
 | Mouse wheel / trackpad scroll down | Scroll active terminal history down toward live output |
 
-`Ctrl-T` opens a one-key local command prefix while a live session is focused. It remains as a fallback for terminals that do not emit `Alt` chords reliably. The next key is handled by ant-ssh instead of being sent to the remote PTY.
+`Ctrl-T` opens a one-key local command prefix while a live session is focused. It remains as a fallback for terminals that do not emit `Alt` chords reliably. The next key is handled by CumaSSH instead of being sent to the remote PTY.
 
 | Prefix Key | Action |
 | --- | --- |
@@ -117,7 +117,7 @@ When a live session is focused, normal text and terminal keys are sent to the re
 | `Ctrl-T`, then `Ctrl-T` | Send a literal `Ctrl-T` to the remote PTY |
 | `Ctrl-T`, then `Ctrl-B` | Send a literal `Ctrl-B` to the remote PTY |
 
-Mouse and trackpad scrolling is local to ant-ssh when no modal is open. It changes the active session's scrollback offset and does not send scroll escape sequences to the remote process.
+Mouse and trackpad scrolling is local to CumaSSH when no modal is open. It changes the active session's scrollback offset and does not send scroll escape sequences to the remote process.
 
 ## Session Switcher
 

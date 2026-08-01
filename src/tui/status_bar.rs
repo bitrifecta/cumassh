@@ -13,7 +13,7 @@ use super::style::{ACTIVE_BORDER, MUTED, STATUS_BG};
 pub(super) fn draw_status_bar(frame: &mut Frame<'_>, app: &App, area: Rect) {
     let line = Line::from(vec![
         Span::styled(
-            " ant-ssh ",
+            " CumaSSH ",
             Style::default()
                 .bg(ACTIVE_BORDER)
                 .fg(Color::Black)

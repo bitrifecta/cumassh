@@ -1,11 +1,11 @@
 use crate::config::{
-    model::{AntSshConfig, ForwardRule, Profile},
+    model::{CumaSshConfig, ForwardRule, Profile},
     validation::validate_profile,
 };
 
 #[test]
 fn rejects_missing_required_profile_fields() {
-    let config = AntSshConfig::default();
+    let config = CumaSshConfig::default();
     let report = validate_profile(&Profile::new("".to_string(), "".to_string()), &config, None);
 
     assert!(report.has_errors());
@@ -25,7 +25,7 @@ fn rejects_missing_required_profile_fields() {
 
 #[test]
 fn rejects_duplicate_names_in_same_group() {
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     let profile = Profile::new("dev".to_string(), "dev.example.com".to_string());
     let mut duplicate = Profile::new("DEV".to_string(), "other.example.com".to_string());
     duplicate.group_id = profile.group_id;
@@ -38,7 +38,7 @@ fn rejects_duplicate_names_in_same_group() {
 
 #[test]
 fn rejects_hosts_that_look_like_options() {
-    let config = AntSshConfig::default();
+    let config = CumaSshConfig::default();
     let profile = Profile::new("bad".to_string(), "-oProxyCommand=bad".to_string());
 
     let report = validate_profile(&profile, &config, None);
@@ -54,7 +54,7 @@ fn rejects_hosts_that_look_like_options() {
 
 #[test]
 fn rejects_invalid_reconnect_policy() {
-    let config = AntSshConfig::default();
+    let config = CumaSshConfig::default();
     let mut profile = Profile::new("bad".to_string(), "bad.example.com".to_string());
     profile.reconnect.enabled = true;
     profile.reconnect.max_attempts = Some(0);
@@ -69,7 +69,7 @@ fn rejects_invalid_reconnect_policy() {
 
 #[test]
 fn rejects_invalid_forwarding_rules() {
-    let config = AntSshConfig::default();
+    let config = CumaSshConfig::default();
     let mut profile = Profile::new("bad".to_string(), "bastion.example.com".to_string());
     profile.forwards.push(ForwardRule::Local {
         bind_host: Some("127.0.0.1".to_string()),
@@ -97,7 +97,7 @@ fn rejects_invalid_forwarding_rules() {
 
 #[test]
 fn rejects_duplicate_local_forward_binds() {
-    let config = AntSshConfig::default();
+    let config = CumaSshConfig::default();
     let mut profile = Profile::new("bad".to_string(), "bastion.example.com".to_string());
     profile.forwards.push(ForwardRule::Local {
         bind_host: Some("127.0.0.1".to_string()),

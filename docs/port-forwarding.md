@@ -2,7 +2,7 @@
 
 ## Supported rules
 
-ant-ssh supports three forwarding kinds per profile:
+CumaSSH supports three forwarding kinds per profile:
 
 - Local forwarding opens a listener on the local machine and sends traffic to
   a target host reachable from the SSH server.
@@ -34,7 +34,7 @@ Opening a normal terminal session for the profile applies the same forwarding
 rules to that interactive process. If such a session is already running, the
 panel uses it as the indicator instead of starting a duplicate tunnel.
 
-Forwarding-only sessions always reconnect while ant-ssh is running, even if
+Forwarding-only sessions always reconnect while CumaSSH is running, even if
 the profile's auto reconnect is disabled, unless they are stopped manually.
 
 The panel shows one status per rule: configured, starting, active,
@@ -43,7 +43,7 @@ only. A running tunnel must be restarted or reconnected to pick up the change.
 
 ## Failure handling
 
-When OpenSSH reports a forwarding error, ant-ssh recognizes common cases such
+When OpenSSH reports a forwarding error, CumaSSH recognizes common cases such
 as an unavailable address or port, a permission error while binding, and a
 remote forwarding rejection. It shows a concise message alongside the raw
 output. Strict exit-on-forward-failure behavior is enabled so broken tunnels

@@ -9,7 +9,7 @@ use super::{App, FocusArea, Modal, actions::Action, sessions::Session};
 use crate::config::{
     ConfigStore,
     import_ssh_config::preview_ssh_config,
-    model::{AntSshConfig, Profile},
+    model::{CumaSshConfig, Profile},
 };
 
 #[test]
@@ -107,7 +107,7 @@ fn profile_navigation_stays_in_bounds() {
 
 #[test]
 fn search_filters_profiles_by_name_host_group_and_tags() {
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     let group_id = config.ensure_group("Production");
     let mut dev = Profile::new("dev".to_string(), "dev.example.com".to_string());
     dev.tags = vec!["rust".to_string()];
@@ -134,7 +134,7 @@ fn create_profile_form_persists_profile() {
     let (session_events, _session_receiver) = unbounded_channel();
     let mut app = App::from_loaded_config(
         store,
-        AntSshConfig::default(),
+        CumaSshConfig::default(),
         crate::config::ConfigStatus::new(path.clone(), 0, true, true),
         session_events,
     );
@@ -155,7 +155,7 @@ fn create_profile_form_persists_profile() {
 fn import_preview_saves_new_profiles_and_skips_duplicates() {
     let path = test_config_path("app-import");
     let store = ConfigStore::new(path.clone());
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     config.profiles.push(Profile::new(
         "dev".to_string(),
         "dev.example.com".to_string(),
@@ -326,13 +326,13 @@ fn mouse_scroll_moves_terminal_scrollback() {
     assert!(session.screen().scrollback() > 0);
 }
 
-fn config_with_profiles<const N: usize>(profiles: [Profile; N]) -> AntSshConfig {
-    let mut config = AntSshConfig::default();
+fn config_with_profiles<const N: usize>(profiles: [Profile; N]) -> CumaSshConfig {
+    let mut config = CumaSshConfig::default();
     config.profiles.extend(profiles);
     config
 }
 
-fn app_with_config(config: AntSshConfig) -> App {
+fn app_with_config(config: CumaSshConfig) -> App {
     let path = test_config_path("app-state");
     let store = ConfigStore::new(path.clone());
     let profile_count = config.profiles.len();
@@ -371,5 +371,5 @@ fn key_with_mods(code: KeyCode, modifiers: KeyModifiers) -> KeyEvent {
 }
 
 fn test_config_path(name: &str) -> std::path::PathBuf {
-    std::env::temp_dir().join(format!("ant-ssh-{name}-{}.toml", Uuid::new_v4()))
+    std::env::temp_dir().join(format!("cumassh-{name}-{}.toml", Uuid::new_v4()))
 }

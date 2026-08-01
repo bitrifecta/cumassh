@@ -6,7 +6,7 @@ use uuid::Uuid;
 pub const CONFIG_VERSION: u32 = 1;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub struct AntSshConfig {
+pub struct CumaSshConfig {
     #[serde(default = "default_config_version")]
     pub version: u32,
     #[serde(default)]
@@ -15,7 +15,7 @@ pub struct AntSshConfig {
     pub profiles: Vec<Profile>,
 }
 
-impl AntSshConfig {
+impl CumaSshConfig {
     pub fn new() -> Self {
         Self {
             version: CONFIG_VERSION,
@@ -74,7 +74,7 @@ impl AntSshConfig {
     }
 }
 
-impl Default for AntSshConfig {
+impl Default for CumaSshConfig {
     fn default() -> Self {
         Self::new()
     }
@@ -251,7 +251,7 @@ fn default_backoff_multiplier() -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use super::{AntSshConfig, Profile};
+    use super::{CumaSshConfig, Profile};
 
     #[test]
     fn profile_target_includes_user_when_present() {
@@ -264,7 +264,7 @@ mod tests {
 
     #[test]
     fn ensure_group_reuses_case_insensitive_names() {
-        let mut config = AntSshConfig::default();
+        let mut config = CumaSshConfig::default();
 
         let first = config.ensure_group("Production");
         let second = config.ensure_group("production");

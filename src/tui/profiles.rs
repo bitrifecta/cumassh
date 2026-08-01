@@ -71,7 +71,7 @@ pub(super) fn draw_profile_list(frame: &mut Frame<'_>, app: &App, area: Rect) {
 pub(super) fn draw_profile_detail(frame: &mut Frame<'_>, app: &App, area: Rect) {
     let mut lines = vec![
         Line::from(vec![
-            Span::styled("ant-ssh", Style::default().add_modifier(Modifier::BOLD)),
+            Span::styled("CumaSSH", Style::default().add_modifier(Modifier::BOLD)),
             Span::raw(" SSH session foundation"),
         ]),
         Line::from(""),

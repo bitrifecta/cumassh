@@ -9,7 +9,7 @@ use crate::{
     },
     config::{
         ConfigStatus, ConfigStore,
-        model::{AntSshConfig, ForwardRule, Profile},
+        model::{CumaSshConfig, ForwardRule, Profile},
     },
 };
 
@@ -32,7 +32,7 @@ fn forward_form_builds_dynamic_rule_without_target() {
 fn add_forward_form_persists_rule() {
     let path = test_config_path("forward-add");
     let store = ConfigStore::new(path.clone());
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     config.profiles.push(Profile::new(
         "bastion".to_string(),
         "bastion.example.com".to_string(),
@@ -68,5 +68,5 @@ fn type_text(app: &mut App, text: &str) {
 }
 
 fn test_config_path(name: &str) -> std::path::PathBuf {
-    std::env::temp_dir().join(format!("ant-ssh-{name}-{}.toml", Uuid::new_v4()))
+    std::env::temp_dir().join(format!("cumassh-{name}-{}.toml", Uuid::new_v4()))
 }

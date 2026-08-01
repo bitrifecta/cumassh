@@ -2,7 +2,7 @@
 
 ## Overview
 
-ant-ssh can read literal host entries from the OpenSSH client config file and
+CumaSSH can read literal host entries from the OpenSSH client config file and
 turn them into profiles.
 
 ## Workflow

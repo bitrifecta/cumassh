@@ -2,7 +2,7 @@ use std::{collections::HashSet, fmt, path::Path};
 
 use uuid::Uuid;
 
-use super::model::{AntSshConfig, ForwardRule, Profile};
+use super::model::{CumaSshConfig, ForwardRule, Profile};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ValidationReport {
@@ -58,7 +58,7 @@ impl fmt::Display for ValidationReport {
     }
 }
 
-pub fn validate_config(config: &AntSshConfig) -> ValidationReport {
+pub fn validate_config(config: &CumaSshConfig) -> ValidationReport {
     let mut report = ValidationReport::default();
 
     for profile in &config.profiles {
@@ -70,7 +70,7 @@ pub fn validate_config(config: &AntSshConfig) -> ValidationReport {
 
 pub fn validate_profile(
     profile: &Profile,
-    config: &AntSshConfig,
+    config: &CumaSshConfig,
     current_profile_id: Option<Uuid>,
 ) -> ValidationReport {
     let mut report = ValidationReport::default();
@@ -183,7 +183,7 @@ fn warn_if_identity_file_permissions_are_loose(
 
 fn validate_duplicate_names(
     profile: &Profile,
-    config: &AntSshConfig,
+    config: &CumaSshConfig,
     current_profile_id: Option<Uuid>,
     report: &mut ValidationReport,
 ) {

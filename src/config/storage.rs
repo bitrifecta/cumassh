@@ -7,7 +7,7 @@ use directories::ProjectDirs;
 use thiserror::Error;
 
 use super::{
-    model::{AntSshConfig, CONFIG_VERSION},
+    model::{CONFIG_VERSION, CumaSshConfig},
     validation::{ValidationReport, validate_config},
 };
 
@@ -77,7 +77,7 @@ impl ConfigStatus {
 
 #[derive(Debug, Clone)]
 pub struct LoadOutcome {
-    pub config: AntSshConfig,
+    pub config: CumaSshConfig,
     pub status: ConfigStatus,
 }
 
@@ -88,11 +88,11 @@ pub struct ConfigStore {
 
 impl ConfigStore {
     pub fn default_path() -> PathBuf {
-        if let Some(project_dirs) = ProjectDirs::from("", "", "ant-ssh") {
+        if let Some(project_dirs) = ProjectDirs::from("", "", "cumassh") {
             return project_dirs.config_dir().join("config.toml");
         }
 
-        PathBuf::from("ant-ssh").join("config.toml")
+        PathBuf::from("cumassh").join("config.toml")
     }
 
     pub fn new(path: PathBuf) -> Self {
@@ -114,21 +114,21 @@ impl ConfigStore {
             return Ok(LoadOutcome { config, status });
         }
 
-        let config = AntSshConfig::default();
+        let config = CumaSshConfig::default();
         self.save(&config)?;
         let status = self.status_for(&config, true);
 
         Ok(LoadOutcome { config, status })
     }
 
-    pub fn load(&self) -> Result<AntSshConfig, ConfigError> {
+    pub fn load(&self) -> Result<CumaSshConfig, ConfigError> {
         let contents = fs::read_to_string(&self.path).map_err(|source| ConfigError::Io {
             path: self.path.clone(),
             source,
         })?;
 
         let mut config =
-            toml::from_str::<AntSshConfig>(&contents).map_err(|source| ConfigError::Parse {
+            toml::from_str::<CumaSshConfig>(&contents).map_err(|source| ConfigError::Parse {
                 path: self.path.clone(),
                 source,
             })?;
@@ -147,7 +147,7 @@ impl ConfigStore {
         Ok(config)
     }
 
-    pub fn save(&self, config: &AntSshConfig) -> Result<(), ConfigError> {
+    pub fn save(&self, config: &CumaSshConfig) -> Result<(), ConfigError> {
         let report = validate_config(config);
 
         if report.has_errors() {
@@ -190,11 +190,11 @@ impl ConfigStore {
         Ok(())
     }
 
-    pub fn status_for(&self, config: &AntSshConfig, created: bool) -> ConfigStatus {
+    pub fn status_for(&self, config: &CumaSshConfig, created: bool) -> ConfigStatus {
         ConfigStatus::new(self.path.clone(), config.profiles.len(), true, created)
     }
 
-    fn ensure_supported_version(&self, config: &AntSshConfig) -> Result<(), ConfigError> {
+    fn ensure_supported_version(&self, config: &CumaSshConfig) -> Result<(), ConfigError> {
         if config.version == CONFIG_VERSION {
             return Ok(());
         }
@@ -230,7 +230,7 @@ mod tests {
     use uuid::Uuid;
 
     use super::ConfigStore;
-    use crate::config::model::{AntSshConfig, Profile};
+    use crate::config::model::{CumaSshConfig, Profile};
 
     #[test]
     fn first_load_creates_config_file() {
@@ -249,7 +249,7 @@ mod tests {
     fn save_and_load_round_trips_profiles() {
         let path = test_config_path("round-trip");
         let store = ConfigStore::new(path.clone());
-        let mut config = AntSshConfig::default();
+        let mut config = CumaSshConfig::default();
         let mut profile = Profile::new("dev".to_string(), "dev.example.com".to_string());
         profile.username = Some("alice".to_string());
         profile.tags = vec!["rust".to_string(), "staging".to_string()];
@@ -293,6 +293,6 @@ backoff_multiplier = 2.0
     }
 
     fn test_config_path(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("ant-ssh-{name}-{}.toml", Uuid::new_v4()))
+        std::env::temp_dir().join(format!("cumassh-{name}-{}.toml", Uuid::new_v4()))
     }
 }

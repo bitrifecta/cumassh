@@ -100,7 +100,7 @@ pub(super) fn draw_confirm_quit_modal(frame: &mut Frame<'_>, app: &App, area: Re
         )]),
         Line::from(""),
         Line::from(format!(
-            "{} active SSH connection(s) will be closed when ant-ssh exits.",
+            "{} active SSH connection(s) will be closed when CumaSSH exits.",
             app.active_connection_count()
         )),
         Line::from(""),

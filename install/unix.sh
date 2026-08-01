@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="ant-ssh"
-REPO="${ANT_SSH_REPO:-bitrifecta/ant-ssh}"
+APP_NAME="cumassh"
+REPO="${CUMASSH_REPO:-bitrifecta/cumassh}"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 EXECUTABLE_PATH="${INSTALL_DIR}/${APP_NAME}"
-ANT_SSH_VERSION="${ANT_SSH_VERSION:-latest}"
+CUMASSH_VERSION="${CUMASSH_VERSION:-latest}"
 FORCE_INSTALL="${FORCE_INSTALL:-false}"
 
 RED='\033[0;31m'
@@ -17,19 +17,19 @@ NC='\033[0m'
 TMP_DIR=""
 
 usage() {
-  printf "${PURPLE}ant-ssh Installation Script${NC}\n\n"
+  printf "${PURPLE}cumassh Installation Script${NC}\n\n"
   printf "Usage:\n"
   printf "  Latest release:      ${GREEN}bash install/unix.sh${NC}\n"
-  printf "  Specific version:    ${GREEN}ANT_SSH_VERSION=v0.1.0 bash install/unix.sh${NC}\n"
+  printf "  Specific version:    ${GREEN}CUMASSH_VERSION=v0.1.0 bash install/unix.sh${NC}\n"
   printf "  Force reinstall:     ${GREEN}FORCE_INSTALL=true bash install/unix.sh${NC}\n"
   printf "  Custom install dir:  ${GREEN}INSTALL_DIR=/opt/bin bash install/unix.sh${NC}\n\n"
   printf "Pipe install:\n"
   printf "  ${GREEN}curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install/unix.sh | bash${NC}\n\n"
   printf "Environment variables:\n"
-  printf "  ANT_SSH_VERSION  Version tag to install, or latest (default: latest)\n"
+  printf "  CUMASSH_VERSION  Version tag to install, or latest (default: latest)\n"
   printf "  FORCE_INSTALL    Skip overwrite prompts (default: false)\n"
   printf "  INSTALL_DIR      Destination directory (default: /usr/local/bin)\n"
-  printf "  ANT_SSH_REPO     GitHub owner/repo override (default: bitrifecta/ant-ssh)\n"
+  printf "  CUMASSH_REPO     GitHub owner/repo override (default: bitrifecta/cumassh)\n"
 }
 
 info() {
@@ -87,17 +87,17 @@ fetch_latest_version() {
 }
 
 resolve_version() {
-  if [ "$ANT_SSH_VERSION" = "latest" ]; then
-    info "Fetching latest ant-ssh release..."
-    ANT_SSH_VERSION="$(fetch_latest_version)"
-    if [ -z "$ANT_SSH_VERSION" ]; then
+  if [ "$CUMASSH_VERSION" = "latest" ]; then
+    info "Fetching latest cumassh release..."
+    CUMASSH_VERSION="$(fetch_latest_version)"
+    if [ -z "$CUMASSH_VERSION" ]; then
       fail "Failed to resolve latest release for ${REPO}"
     fi
   else
-    info "Using requested ant-ssh version: ${ANT_SSH_VERSION}"
+    info "Using requested cumassh version: ${CUMASSH_VERSION}"
   fi
 
-  success "Installing ant-ssh ${ANT_SSH_VERSION}"
+  success "Installing cumassh ${CUMASSH_VERSION}"
 }
 
 sha256_file() {
@@ -142,8 +142,8 @@ verify_checksum() {
 
 download_release() {
   local target="$1"
-  local archive_name="${APP_NAME}-${ANT_SSH_VERSION}-${target}.tar.gz"
-  local release_url="https://github.com/${REPO}/releases/download/${ANT_SSH_VERSION}/${archive_name}"
+  local archive_name="${APP_NAME}-${CUMASSH_VERSION}-${target}.tar.gz"
+  local release_url="https://github.com/${REPO}/releases/download/${CUMASSH_VERSION}/${archive_name}"
   local archive_path="${TMP_DIR}/${archive_name}"
   local checksum_path="${archive_path}.sha256"
 
@@ -202,7 +202,7 @@ check_existing_install() {
     return
   fi
 
-  printf "${YELLOW}Existing ant-ssh detected: ${NC}"
+  printf "${YELLOW}Existing cumassh detected: ${NC}"
   "$APP_NAME" --version 2>/dev/null || printf "unknown\n"
 
   if [ "$FORCE_INSTALL" = "true" ]; then
@@ -255,7 +255,7 @@ main() {
       ;;
   esac
 
-  printf "${PURPLE}Installing ant-ssh - SSH TUI client${NC}\n\n"
+  printf "${PURPLE}Installing cumassh - SSH TUI client${NC}\n\n"
 
   require_command curl
   require_command tar
@@ -271,7 +271,7 @@ main() {
   download_release "$target"
   install_binary
 
-  printf "\n${GREEN}ant-ssh was installed successfully to:${NC} %s\n" "$EXECUTABLE_PATH"
+  printf "\n${GREEN}cumassh was installed successfully to:${NC} %s\n" "$EXECUTABLE_PATH"
   info "Verifying installation..."
   "$EXECUTABLE_PATH" --version
 }

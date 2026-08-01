@@ -18,7 +18,7 @@ after a successful remote exit, an intentional close, or once the attempt
 limit is reached.
 
 Forwarding-only sessions are the exception. They always schedule reconnects
-while ant-ssh is running, even with auto reconnect disabled, unless they are
+while CumaSSH is running, even with auto reconnect disabled, unless they are
 stopped manually from the forwarding panel.
 
 ## What happens during reconnect

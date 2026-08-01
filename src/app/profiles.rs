@@ -6,7 +6,7 @@ use crate::{
         profile_form::{ProfileFormMode, ProfileFormState, optional_string},
     },
     config::{
-        model::{AntSshConfig, Profile},
+        model::{CumaSshConfig, Profile},
         validation::validate_profile,
     },
 };
@@ -164,7 +164,7 @@ impl App {
     fn config_from_form(
         &self,
         form: &ProfileFormState,
-    ) -> Result<(AntSshConfig, Vec<String>, String), Vec<String>> {
+    ) -> Result<(CumaSshConfig, Vec<String>, String), Vec<String>> {
         let mut messages = Vec::new();
         let port = match form.draft.parse_port() {
             Ok(port) => port,

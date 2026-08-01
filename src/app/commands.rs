@@ -22,7 +22,7 @@ impl CommandPaletteCommand {
             Self::ForwardingPanel => "Open forwarding panel",
             Self::Diagnostics => "Open diagnostics",
             Self::ImportSshConfig => "Import ~/.ssh/config",
-            Self::Quit => "Quit ant-ssh",
+            Self::Quit => "Quit CumaSSH",
         }
     }
 

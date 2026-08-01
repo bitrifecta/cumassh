@@ -5,7 +5,7 @@ use crate::{
     app::{App, FocusArea, Modal, actions::Action},
     config::{
         ConfigStatus, ConfigStore,
-        model::{AntSshConfig, ForwardRule, Profile},
+        model::{CumaSshConfig, ForwardRule, Profile},
     },
 };
 
@@ -46,9 +46,9 @@ fn enter_on_forwarding_without_rules_does_not_open_terminal_session() {
 }
 
 fn app_with_profile(profile: Profile) -> App {
-    let path = std::env::temp_dir().join(format!("ant-ssh-profile-action-{}.toml", Uuid::new_v4()));
+    let path = std::env::temp_dir().join(format!("cumassh-profile-action-{}.toml", Uuid::new_v4()));
     let store = ConfigStore::new(path.clone());
-    let mut config = AntSshConfig::default();
+    let mut config = CumaSshConfig::default();
     config.profiles.push(profile);
     let (session_events, _session_receiver) = unbounded_channel();
 

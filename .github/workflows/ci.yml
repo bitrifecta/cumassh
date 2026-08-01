@@ -26,7 +26,7 @@ jobs:
 
   build-release:
     name: Build release ${{ matrix.target }}
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
     needs: rust
     runs-on: ${{ matrix.os }}
     strategy:
@@ -71,7 +71,7 @@ jobs:
 
   publish-release:
     name: Publish GitHub release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
     needs: build-release
     runs-on: ubuntu-latest
     permissions:
@@ -82,9 +82,20 @@ jobs:
           pattern: ${{ env.APP_NAME }}-*
           merge-multiple: true
           path: dist
+      - name: Resolve release name
+        id: release
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "main" ]]; then
+            echo "name=continuous" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
       - uses: softprops/action-gh-release@v2
         with:
+          name: ${{ steps.release.outputs.name }}
+          tag_name: ${{ steps.release.outputs.name }}
           files: |
             dist/*.tar.gz
             dist/*.sha256
           prerelease: ${{ contains(github.ref_name, '-') }}
+          overwrite: true
